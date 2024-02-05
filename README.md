@@ -1,5 +1,5 @@
 # README
-Created: Mon Jan 29 1:25\ 
+Created: Mon Jan 29 1:25\
 Tutorial: "Neural Networks: Zero to Hero" by Andrej Karpathy\
 Url: https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
 
@@ -30,7 +30,7 @@ mlp = Explores the multi-layer perceptron.
 - Create encodings
 stoi(string-to-int), itos(int-to-string).
 
-- build_dataset\
+- build_dataset:\
 Setup block_size.\
 Create empty lists for context char(X), expected char(Y).\
 Create a context to determine progression of chars to expect.\
@@ -45,11 +45,11 @@ After loop:\
 Create Tensors for X,Y\
 Return X,Y
 
-- Sample random words from wordlist:
-`import random; random.seed(42); random.shuffle(words)`   \
-Create dataset splits for X,Y.                            \
-tr = training, dev = validaton, te = testing              \
-determine split percentages(80,10,10):                    \
+- Sample random words from wordlist:\
+`import random; random.seed(42); random.shuffle(words)`\
+Create dataset splits for X,Y.\
+tr = training, dev = validaton, te = testing\
+determine split percentages(80,10,10):\
 `n1 =  int(0.8 * len(words)); n2 =  int(0.9 * len(words))`\
 create split sets (uses X without Y for showcase):\
 `Xtr = build_dataset(words[:n1])`\
