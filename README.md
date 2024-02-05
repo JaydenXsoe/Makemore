@@ -1,10 +1,10 @@
 # README
-Created: Mon Jan 29 1:25  
-Tutorial: "Neural Networks: Zero to Hero" by Andrej Karpathy
+Created: Mon Jan 29 1:25\ 
+Tutorial: "Neural Networks: Zero to Hero" by Andrej Karpathy\
 Url: https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
 
 ## Package Installation
-When setting up venv, make sure to use /usr/bin/python3, current versions differ between base system "/usr/bin/python3" install and local "/usr/local/bin/python3" install.
+When setting up venv, make sure to use /usr/bin/python3, current versions differ between base system "/usr/bin/python3" install and local "/usr/local/bin/python3" install.\
 
 This causes conflicts for macos where torch package did not have a wheel for installation.
 
