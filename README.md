@@ -56,3 +56,19 @@ create split sets (uses X without Y for showcase):\
 `Xdev = build_dataset(words[n1:n2])`\
 `Xte = build_dataset(words[n2:])`
 
+- Setup g, C, WN, bN, parameters\
+g is generator, C is embedding matrix, WN is weightsN, bN is biasesN,
+parameters is list of all parameters.
+
+- Setup p for each parameter.\
+- `for p in parameters: p.requires_grad=True`\
+- Setup learning rate\
+- train model:
+minibatch\
+forward pass\
+classification(softmax normalization)\
+backward pass\
+update\
+track stats(extra; if needed)
+
+- Sample from model
