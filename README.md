@@ -24,13 +24,14 @@ mlp = Explores the multi-layer perceptron.
 - https://en.wikipedia.org/wiki/Maximum_likelihood_estimation
 
 ## Process
+### Prep Dataset
 - Get/Harvest Wordlist
 - Open and Read in Wordlist
 
-- Create encodings
+### Create Encodings
 stoi(string-to-int), itos(int-to-string).
 
-- build_dataset:\
+### build_dataset
 Setup block_size.\
 Create empty lists for context char(X), expected char(Y).\
 Create a context to determine progression of chars to expect.\
@@ -45,6 +46,7 @@ After loop:\
 Create Tensors for X,Y\
 Return X,Y
 
+### Create Dataset Splits
 - Sample random words from wordlist:\
 `import random; random.seed(42); random.shuffle(words)`\
 Create dataset splits for X,Y.\
@@ -56,19 +58,45 @@ create split sets (uses X without Y for showcase):\
 `Xdev = build_dataset(words[n1:n2])`\
 `Xte = build_dataset(words[n2:])`
 
+### Setup Generator, Input Neurons, and Hidden Neurons
 - Setup g, C, WN, bN, parameters\
 g is generator, C is embedding matrix, WN is weightsN, bN is biasesN,
 parameters is list of all parameters.
-
-- Setup p for each parameter.\
-- `for p in parameters: p.requires_grad=True`\
+- Setup torch grad `for p in parameters: p.requires_grad=True`\
 - Setup learning rate\
-- train model:
-minibatch\
-forward pass\
-classification(softmax normalization)\
-backward pass\
-update\
+
+### Train Model
+minibatch `ix = torch.randint(0, X.shape[0], (32,))`\
+This basically indexes from dataset to create minibatches to train on.\
+forward pass `emb = C[X[ix]]; h = torch.tanh(emb.view(-1, ))`\
+h is activation function,.
+classification(softmax normalization and nll)\
+backward pass (setup grads)\
+update (using learning rate)\
 track stats(extra; if needed)
 
-- Sample from model
+### Sample From Model
+setup generator atleast for ipynb (reproducibility)\
+setup block_size (for?)\
+for loop for total names outputted\
+create `out = []` to store list of names\
+setup context\
+while loop:\ 
+*PURPOSE create words by assembling individual ints of chars.\ 
+setup emb, h(activation function), logits, probs(nll), ix(int for ch),\
+update context,\
+append ix to out,\
+if cond ix == 0 --> End of word, break and repeat for rest of names.
+
+## Notes
+To understand Tensor shapes and the interactions between the weights(inputs) and biases(gradients):
+(1,5) # input layer
+1 row  ..... columns
+(2,5) # hidden W1
+1 row  ..... columns
+2 rows ..... columns
+(5)   # hidden b1 -> Tensor gets broadcasted for arithmetic -> (1,5)
+1 row  ..... columns
+
+See [NN-Visualized.pages](./NN-Visualized.pages) for a diagram.
+Will need macos and pages to view document.
