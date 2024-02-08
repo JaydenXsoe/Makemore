@@ -89,14 +89,14 @@ append ix to out,\
 if cond ix == 0 --> End of word, break and repeat for rest of names.
 
 ## Notes
-To understand Tensor shapes and the interactions between the weights(inputs) and biases(gradients):
-(1,5) # input layer
-1 row  ..... columns
-(2,5) # hidden W1
-1 row  ..... columns
-2 rows ..... columns
-(5)   # hidden b1 -> Tensor gets broadcasted for arithmetic -> (1,5)
-1 row  ..... columns
+To understand Tensor shapes and the interactions between the weights(inputs) and biases(gradients):\
+(1,5) # input layer\
+1 row  ..... columns\
+(2,5) # hidden W1\
+1 row  ..... columns\
+2 rows ..... columns\
+(5)   # hidden b1 -> Tensor gets broadcasted for arithmetic -> (1,5)\
+1 row  ..... columns\
 
-See [NN-Visualized.pages](./NN-Visualized.pages) for a diagram.
+See [NN-Visualized.pages](./NN-Visualized.pages) for a diagram.\
 Will need macos and pages to view document.
