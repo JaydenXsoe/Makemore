@@ -29,9 +29,10 @@ mlp = Explores the multi-layer perceptron.
 - Open and Read in Wordlist
 
 ### Create Encodings
-stoi(string-to-int), itos(int-to-string).
+- stoi(string-to-int), itos(int-to-string).
 
-### build_dataset
+### Build Dataset
+- Create the build_dataset function:\
 Setup block_size.\
 Create empty lists for context char(X), expected char(Y).\
 Create a context to determine progression of chars to expect.\
@@ -60,12 +61,13 @@ create split sets (uses X without Y for showcase):\
 
 ### Setup Generator, Input Neurons, and Hidden Neurons
 - Setup g, C, WN, bN, parameters\
-g is generator, C is embedding matrix, WN is weightsN, bN is biasesN,
-parameters is list of all parameters.
+- g is generator, C is embedding matrix, WN is weightsN, bN is biasesN,
+parameters is list of all parameters.\
 - Setup torch grad `for p in parameters: p.requires_grad=True`\
 - Setup learning rate\
 
 ### Train Model
+- Setup components for training on dataset:\
 minibatch `ix = torch.randint(0, X.shape[0], (32,))`\
 This basically indexes from dataset to create minibatches to train on.\
 forward pass `emb = C[X[ix]]; h = torch.tanh(emb.view(-1, ))`\
@@ -76,6 +78,7 @@ update (using learning rate)\
 track stats(extra; if needed)
 
 ### Sample From Model
+- Setup components for sampling from model:\
 setup generator atleast for ipynb (reproducibility)\
 setup block_size (for?)\
 for loop for total names outputted\
