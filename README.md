@@ -61,6 +61,8 @@ create split sets (uses X without Y for showcase):\
 
 ### Setup Generator, Input Neurons, and Hidden Neurons
 - Setup g, C, WN, bN, parameters\
+- C is embedding table, currently cannot fully understand, so view https://developers.google.com/machine-learning/crash-course/embeddings/video-lecture\
+For embeddings table visualized check the dev-1.ipynb block 10. NOTE: The more times the notebook is run, the more times the block N space will increment itself.\
 - g is generator, C is embedding matrix, WN is weightsN, bN is biasesN,
 parameters is list of all parameters.\
 - Setup torch grad `for p in parameters: p.requires_grad=True`\
@@ -92,14 +94,14 @@ append ix to out,\
 if cond ix == 0 --> End of word, break and repeat for rest of names.
 
 ## Notes
-- To understand Tensor shapes and the interactions between the weights(inputs) and biases(gradients):\
+To understand Tensor shapes and the interactions between the weights(inputs) and biases(gradients):\
 (1,5) # input layer\
 1 row  ..... columns\
 (2,5) # hidden W1\
 1 row  ..... columns\
 2 rows ..... columns\
 (5)   # hidden b1 -> Tensor gets broadcasted for arithmetic -> (1,5)\
-1 row  ..... columns\
+1 row  ..... columns
 
 See [NN-Visualized.pages](./NN-Visualized.pages) for a diagram.\
 Will need macos and pages to view document.
