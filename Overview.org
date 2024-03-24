@@ -1,0 +1,29 @@
+#+Title: Overview: Concepts
+
+* Lesson Topics
+This is per video.
+
+0. Bigram Model (N-gram)
+1. MLP (Multi-Layer Perceptron)
+2. Activations & Gradients, BatchNorm
+3. Manual Backprop
+4. Building Wave Net (Not yet Learned - 17/03/24)
+
+** Multi-Layer Perceptron
+Whitepaper: [[https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf][A Neural Probabilistic Language Model - Bengio et al. 2003 ]]]
+
+Takes multiple params with multi-layers of processing with an N>0 outs.
+What would an outputless MLP be used for? How would it function?
+
+MLP is basically the defacto NN(Input Layers -> Hidden Layer/s -> Output Layer).
+
+** Activations & Gradients, BatchNorm
+[[https://en.wikipedia.org/wiki/Activation_function][Activation Functions - Wikipedia]]
+Activation functions: ReLU, Leaky ReLU, Sigmoid, TanH ...
+Gradients: Used for biases and backproping into Weights.
+
+See for explanation of Taylor series which relates to quantum computing activation functions:
+https://chat.openai.com/c/64dd11c0-6532-44eb-a48d-2ef9b354e595
+
+
+** Manual Backprop
