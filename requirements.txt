@@ -1,5 +1,5 @@
 ipykernel==6.29.0
-torch==2.1.2
+torch
 matplotlib==3.8.2
 matplotlib-inline==0.1.6
 numpy==1.26.3
