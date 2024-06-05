@@ -8,5 +8,4 @@ echo -e "\nEnter commit Message"
 read COMMIT
 sudo -E git commit -m "$COMMIT"
 sudo -E git status
-sudo -E git branch -M linux
-sudo -E git push -u linux
+sudo -E git push -u origin linux
